@@ -1,5 +1,6 @@
-# Uncomment to enable Azure Monitor OpenTelemetry
-# Ref: aka.ms/functions-azure-monitor-python
-# azure-monitor-opentelemetry
-
+# Azure Functions core dependencies
 azure-functions
+requests
+pyodbc
+pywebpush
+cryptography
