@@ -8,8 +8,8 @@ import pyodbc
 import time
 from push_service import get_db_connection, broadcast_alert
 
-# Initialize the Function App
-app = func.FunctionApp()
+# Initialize the Blueprint
+bp = func.Blueprint()
 
 # --- CONFIGURATION (Load from Environment Variables) ---
 API_URL = os.environ.get("AMBIENT_WEATHER_API_URL")
@@ -163,7 +163,7 @@ def insert_data_into_sql(data):
             conn.close()
 
 # --- MAIN ENTRY POINT (Runs every 3 minutes for timely alert detection) ---
-@app.schedule(schedule="0 */3 * * * *", arg_name="myTimer", run_on_startup=True,
+@bp.schedule(schedule="0 */3 * * * *", arg_name="myTimer", run_on_startup=True,
               use_monitor=False) 
 def weather_timer(myTimer: func.TimerRequest) -> None:
     utc_timestamp = datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc).isoformat()

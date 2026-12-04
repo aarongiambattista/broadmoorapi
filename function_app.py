@@ -4,8 +4,10 @@ import time
 import os
 import logging
 from push_service import VAPID_PUBLIC_KEY, get_db_connection, broadcast_alert
+from weather_timer import bp as timer_bp
 
 app = func.FunctionApp()
+app.register_functions(timer_bp)
 
 @app.route(route="GetWeather", auth_level=func.AuthLevel.ANONYMOUS)
 @app.sql_input(arg_name="weatherData",
